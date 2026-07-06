@@ -1,0 +1,12 @@
+{
+  "name": "cordova-plugin-uaepass-mobile",
+  "version": "1.0.0",
+  "description": "UAE PASS mobileondevice interceptor: rewrites the uaepass:// handoff to a target environment and captures the OIDC code.",
+  "cordova": {
+    "id": "cordova-plugin-uaepass-mobile",
+    "platforms": ["ios", "android"]
+  },
+  "keywords": ["cordova", "uaepass", "outsystems", "oidc", "mobileondevice"],
+  "engines": [{ "name": "cordova", "version": ">=9.0.0" }],
+  "license": "MIT"
+}

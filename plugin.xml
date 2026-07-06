@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        id="cordova-plugin-uaepass-mobile"
+        version="1.0.0">
+
+  <name>UAEPassMobile</name>
+  <description>Owns a controllable webview for the UAE PASS mobileondevice flow:
+    intercepts the uaepass:// handoff, rewrites scheme + callback URLs for a target
+    environment, launches the correct UAE PASS app, and captures the final auth code.</description>
+  <license>MIT</license>
+
+  <js-module src="www/uaepass.js" name="UaePassMobile">
+    <clobbers target="cordova.plugins.UaePassMobile" />
+  </js-module>
+
+  <!-- =============================== iOS =============================== -->
+  <platform name="ios">
+    <config-file target="config.xml" parent="/*">
+      <feature name="UaePassMobile">
+        <param name="ios-package" value="UaePassMobile" />
+        <param name="onload" value="true" />
+      </feature>
+    </config-file>
+
+    <source-file src="src/ios/UaePassMobile.m" />
+
+    <!-- So canOpenURL / open works for the staging + prod app schemes.
+         config-file APPENDS; if LSApplicationQueriesSchemes already exists in your
+         build you may get a duplicate key - see notes, prefer the extensibility
+         config plist section in that case. -->
+    <config-file target="*-Info.plist" parent="LSApplicationQueriesSchemes">
+      <array>
+        <string>uaepass</string>
+        <string>uaepassstg</string>
+        <string>uaepassqa</string>
+        <string>uaepassdev</string>
+      </array>
+    </config-file>
+  </platform>
+
+  <!-- ============================= Android ============================= -->
+  <platform name="android">
+    <config-file target="res/xml/config.xml" parent="/*">
+      <feature name="UaePassMobile">
+        <param name="android-package" value="ae.mubadala.uaepass.UaePassMobile" />
+        <param name="onload" value="true" />
+      </feature>
+    </config-file>
+
+    <source-file src="src/android/UaePassMobile.java"
+                 target-dir="src/ae/mubadala/uaepass" />
+
+    <!-- Android 11+ package visibility: without this, the staging app is invisible
+         to startActivity and the launch silently no-ops. -->
+    <config-file target="AndroidManifest.xml" parent="/manifest">
+      <queries>
+        <package android:name="ae.uaepass.mainapp" />
+        <package android:name="ae.uaepass.mainapp.stg" />
+      </queries>
+    </config-file>
+  </platform>
+</plugin>
